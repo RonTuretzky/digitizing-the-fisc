@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digitizing the Fisc - Complete Slideshow Series</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            color: #e8e8e8;
+            padding: 40px 20px;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        h1 {
+            font-size: 3.5em;
+            color: #fff;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+        .subtitle {
+            font-size: 1.4em;
+            color: #64b5f6;
+            margin-bottom: 20px;
+        }
+        .description {
+            font-size: 1.1em;
+            color: #b0b0b0;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+        .parts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+        .part-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+        .part-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(100, 181, 246, 0.5);
+        }
+        .part-number {
+            font-size: 0.9em;
+            color: #64b5f6;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+        .part-title {
+            font-size: 1.5em;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+        .part-pages {
+            font-size: 0.9em;
+            color: #888;
+            margin-bottom: 15px;
+        }
+        .part-description {
+            font-size: 1em;
+            color: #b0b0b0;
+            line-height: 1.6;
+        }
+        .part-card.part-1 { border-left: 4px solid #64b5f6; }
+        .part-card.part-2 { border-left: 4px solid #e57373; }
+        .part-card.part-3 { border-left: 4px solid #a5d6a7; }
+        .part-card.part-4 { border-left: 4px solid #b39ddb; }
+        .part-card.part-5 { border-left: 4px solid #ffab91; }
+        .part-card.part-6 { border-left: 4px solid #64b5f6; }
+        .part-card.part-7 { border-left: 4px solid #81c784; }
+        footer {
+            text-align: center;
+            margin-top: 60px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #666;
+        }
+        .source-info {
+            background: rgba(100, 181, 246, 0.1);
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 40px;
+            text-align: center;
+        }
+        .source-info h3 {
+            color: #64b5f6;
+            margin-bottom: 10px;
+        }
+        .keyboard-hint {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 15px 25px;
+            display: inline-block;
+            margin-top: 30px;
+        }
+        .keyboard-hint code {
+            background: rgba(100, 181, 246, 0.2);
+            padding: 3px 8px;
+            border-radius: 4px;
+            color: #64b5f6;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>DIGITIZING THE FISC</h1>
+            <div class="subtitle">A 7-Part Slideshow Series</div>
+            <p class="description">
+                An interactive presentation summarizing the academic paper proposing the
+                "New Digital Fiscal Regime" (NDFR)—a blockchain-based system to protect
+                Congressional spending authority from executive overreach.
+            </p>
+            <div class="keyboard-hint">
+                Navigate slides with <code>←</code> <code>→</code> arrow keys or <code>Space</code>
+            </div>
+        </header>
+
+        <div class="parts-grid">
+            <a href="01_introduction_crisis.html" class="part-card part-1">
+                <div class="part-number">Part 1</div>
+                <div class="part-title">Introduction & The Crisis</div>
+                <div class="part-pages">Pages 1-14 | 8 slides</div>
+                <div class="part-description">
+                    The Trump/DOGE assault on Treasury payment systems and why it represents
+                    a constitutional crisis for the separation of powers.
+                </div>
+            </a>
+
+            <a href="02_hacking_public_purse.html" class="part-card part-2">
+                <div class="part-number">Part 2</div>
+                <div class="part-title">Hacking The Public Purse</div>
+                <div class="part-pages">Pages 15-27 | 9 slides</div>
+                <div class="part-description">
+                    How DOGE gained access to the Bureau of Fiscal Service, what they accessed,
+                    and the judicial response.
+                </div>
+            </a>
+
+            <a href="03_limits_judicial_defense.html" class="part-card part-3">
+                <div class="part-number">Part 3</div>
+                <div class="part-title">Limits of Judicial Defense</div>
+                <div class="part-pages">Pages 28-40 | 8 slides</div>
+                <div class="part-description">
+                    Why courts alone cannot protect Congressional spending authority—the
+                    enforcement problem and debt ceiling complications.
+                </div>
+            </a>
+
+            <a href="04_five_fiscal_actions.html" class="part-card part-4">
+                <div class="part-number">Part 4</div>
+                <div class="part-title">The Five Fiscal Actions</div>
+                <div class="part-pages">Pages 41-55 | 8 slides</div>
+                <div class="part-description">
+                    Congress's constitutional powers to spend, borrow, and coin—and how
+                    current systems undermine them.
+                </div>
+            </a>
+
+            <a href="05_omb_legislative_process.html" class="part-card part-5">
+                <div class="part-number">Part 5</div>
+                <div class="part-title">OMB & Legislative Process</div>
+                <div class="part-pages">Pages 56-66 | 8 slides</div>
+                <div class="part-description">
+                    How OMB apportionment creates executive control over spending, and
+                    how NDFR would eliminate it.
+                </div>
+            </a>
+
+            <a href="06_ndfr_architecture.html" class="part-card part-6">
+                <div class="part-number">Part 6</div>
+                <div class="part-title">NDFR Technical Architecture</div>
+                <div class="part-pages">Pages 67-76 | 9 slides</div>
+                <div class="part-description">
+                    The six core components: Congressional Fiscal Record, Treasury ATM,
+                    Public Credit Cards, eCoins, and Federated Ledger.
+                </div>
+            </a>
+
+            <a href="07_constitutional_implications.html" class="part-card part-7">
+                <div class="part-number">Part 7</div>
+                <div class="part-title">Constitutional Implications</div>
+                <div class="part-pages">Pages 77-85 | 9 slides</div>
+                <div class="part-description">
+                    How NDFR reinforces the separation of powers, smart appropriations,
+                    and the call to "digitize the fisc."
+                </div>
+            </a>
+        </div>
+
+        <div class="source-info">
+            <h3>Source Document</h3>
+            <p>"Digitizing the Fisc" (Draft - Do Not Cite, 3/11/25)</p>
+            <p>85 pages | Williamette University College of Law</p>
+        </div>
+
+        <footer>
+            <p>Slideshow series created January 2026</p>
+            <p>Total: 59 slides across 7 parts</p>
+        </footer>
+    </div>
+</body>
+</html>

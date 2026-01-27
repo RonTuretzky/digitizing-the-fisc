@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digitizing the Fisc - Part 2: Hacking The Public Purse</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #2d1b36 0%, #1a1a2e 100%);
+            min-height: 100vh;
+            color: #e8e8e8;
+        }
+        .slideshow-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .slide {
+            display: none;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 60px;
+            min-height: 80vh;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        .slide.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .slide-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .slide-number {
+            font-size: 14px;
+            color: #e57373;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+        }
+        .slide h1 {
+            font-size: 2.8em;
+            color: #fff;
+            margin-bottom: 10px;
+            line-height: 1.2;
+        }
+        .slide h2 {
+            font-size: 1.8em;
+            color: #e57373;
+            margin-bottom: 30px;
+            font-weight: normal;
+        }
+        .slide h3 {
+            font-size: 1.4em;
+            color: #ffb74d;
+            margin: 30px 0 15px 0;
+        }
+        .slide p {
+            font-size: 1.2em;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            color: #d0d0d0;
+        }
+        .slide ul {
+            margin: 20px 0 20px 40px;
+        }
+        .slide li {
+            font-size: 1.15em;
+            line-height: 1.8;
+            margin-bottom: 12px;
+            color: #d0d0d0;
+        }
+        .highlight-box {
+            background: rgba(229, 115, 115, 0.15);
+            border-left: 4px solid #e57373;
+            padding: 25px;
+            margin: 30px 0;
+            border-radius: 0 10px 10px 0;
+        }
+        .warning-box {
+            background: rgba(255, 183, 77, 0.15);
+            border-left: 4px solid #ffb74d;
+            padding: 25px;
+            margin: 30px 0;
+            border-radius: 0 10px 10px 0;
+        }
+        .key-point {
+            background: rgba(129, 199, 132, 0.15);
+            border-left: 4px solid #81c784;
+            padding: 25px;
+            margin: 30px 0;
+            border-radius: 0 10px 10px 0;
+        }
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+            margin: 30px 0;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(to bottom, #e57373, #ffb74d);
+        }
+        .timeline-item {
+            position: relative;
+            margin-bottom: 25px;
+            padding-left: 20px;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -33px;
+            top: 8px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #e57373;
+            border: 2px solid #1a1a2e;
+        }
+        .timeline-date {
+            color: #e57373;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+        .navigation {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            margin-top: 40px;
+            padding: 20px;
+        }
+        .nav-btn {
+            background: rgba(229, 115, 115, 0.2);
+            color: #e57373;
+            border: 1px solid #e57373;
+            padding: 15px 30px;
+            font-size: 1em;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .nav-btn:hover {
+            background: #e57373;
+            color: #1a1a2e;
+        }
+        .nav-btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+        .progress {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 20px;
+        }
+        .progress-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .progress-dot.active {
+            background: #e57373;
+            transform: scale(1.2);
+        }
+        .page-ref {
+            font-size: 0.85em;
+            color: #888;
+            text-align: right;
+            margin-top: 30px;
+            font-style: italic;
+        }
+        .title-slide {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        .title-slide h1 {
+            font-size: 3.5em;
+            margin-bottom: 20px;
+        }
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 30px;
+        }
+        .quote {
+            font-size: 1.4em;
+            font-style: italic;
+            color: #e57373;
+            text-align: center;
+            padding: 40px;
+            border-top: 1px solid rgba(229, 115, 115, 0.3);
+            border-bottom: 1px solid rgba(229, 115, 115, 0.3);
+            margin: 30px 0;
+        }
+        .actor-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 15px 0;
+        }
+        .actor-name {
+            color: #e57373;
+            font-size: 1.3em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .series-nav {
+            text-align: center;
+            padding: 20px;
+            margin-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        .series-nav a {
+            color: #e57373;
+            text-decoration: none;
+            margin: 0 15px;
+        }
+        .series-nav a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="slideshow-container">
+        <!-- Slide 1: Title -->
+        <div class="slide active title-slide">
+            <div class="slide-number">Part 2 of 7</div>
+            <h1>HACKING THE PUBLIC PURSE</h1>
+            <h2>DOGE, Access to the Fiscal Service, and Judicial Reactions</h2>
+            <p>Pages 15-27</p>
+            <div class="highlight-box" style="margin-top: 40px; text-align: left;">
+                <p>"President Trump's fiscal power grab is stunning—not only in terms of the scale of vision, but in the form, speed, breadth, and extremity of actions undertaken to enact it."</p>
+            </div>
+        </div>
+
+        <!-- Slide 2: The DOGE Initiative -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="slide-number">The Attack Vector</div>
+                <h1>What is DOGE?</h1>
+                <h2>Department of Government Efficiency</h2>
+            </div>
+            <p>The "Department of Government Efficiency" (DOGE) is a Trump administration initiative led by Elon Musk, ostensibly aimed at cutting government waste. In practice, it became the vehicle for unprecedented executive access to fiscal systems.</p>
+            <div class="two-column">
+                <div class="actor-card">
+                    <div class="actor-name">Elon Musk</div>
+                    <p>Tech billionaire appointed to lead DOGE; brought Silicon Valley "move fast and break things" ethos to federal payment systems</p>
+                </div>
+                <div class="actor-card">
+                    <div class="actor-name">DOGE Staff</div>
+                    <p>Young engineers granted admin access to Treasury systems; able to view and potentially modify payment processing</p>
+                </div>
+            </div>
+            <div class="warning-box">
+                <p><strong>The Concern:</strong> DOGE is not a statutory agency. It has no Congressional authorization. Yet it gained direct access to systems controlling trillions in federal payments.</p>
+            </div>
+            <p class="page-ref">Source: Pages 15-16</p>
+        </div>
+
+        <!-- Slide 3: Timeline of Access -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="slide-number">Timeline</div>
+                <h1>The Assault on the BFS</h1>
+                <h2>Bureau of the Fiscal Service</h2>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-date">January 20, 2025</div>
+                    <p>Trump inaugurated; immediately begins consolidating executive power</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">January 30, 2025</div>
+                    <p>Trump orders Treasury to grant DOGE access to Bureau of Fiscal Service payment systems</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">Early February</div>
+                    <p>DOGE staff gain admin-level access to payment processing software</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">February 8, 2025</div>
+                    <p>Judge Engelmayer issues TRO limiting DOGE access after lawsuit</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">February 11, 2025</div>
+                    <p>TRO modified; restrictions remain but Trump keeps certain access</p>
+                </div>
+            </div>
+            <p class="page-ref">Source: Pages 19-20</p>
+        </div>
+
+        <!-- Slide 4: What They Accessed -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="slide-number">The Systems</div>
+                <h1>What Did DOGE Access?</h1>
+                <h2>The Federal Payment Infrastructure</h2>
+            </div>
+            <p>The Bureau of the Fiscal Service (BFS) processes virtually all federal payments. DOGE gained access to:</p>
+            <ul>
+                <li><strong>Payment Automation Manager (PAM)</strong> - Core disbursement system</li>
+                <li><strong>Treasury payment databases</strong> - Records of all federal payments</li>
+                <li><strong>Grant and contract payment systems</strong> - Controls flow of funds to recipients</li>
+                <li><strong>Social Security payment processing</strong> - Benefits disbursements</li>
+            </ul>
+            <div class="highlight-box">
+                <h3>Scale of Access</h3>
+                <p>BFS processes <strong>1+ billion transactions annually</strong>, totaling trillions of dollars. This includes Social Security, Medicare, federal employee pay, contractor payments, and grants.</p>
+            </div>
+            <p class="page-ref">Source: Pages 15-17</p>
+        </div>
+
+        <!-- Slide 5: The Threat Model -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="slide-number">The Threat</div>
+                <h1>What Could Go Wrong?</h1>
+                <h2>Potential Abuses of Access</h2>
+            </div>
+            <div class="two-column">
+                <div class="warning-box">
+                    <h3>Immediate Risks</h3>
+                    <ul>
+                        <li>Freeze payments to disfavored agencies</li>
+                        <li>Delay grants to political opponents</li>
+                        <li>Access sensitive payment data</li>
+                        <li>Modify payment processing rules</li>
+                    </ul>
+                </div>
+                <div class="highlight-box">
+                    <h3>Structural Risks</h3>
+                    <ul>
+                        <li>De facto impoundment without formal action</li>
+                        <li>Selective enforcement of spending</li>
+                        <li>Intimidation of agency officials</li>
+                        <li>Chilling effect on Congressional authority</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="key-point">
+                <p><strong>Key Insight:</strong> Even without changing anything, mere access to these systems shifts the balance of power. Agencies may self-censor, fearing executive retaliation through payment delays.</p>
+            </div>
+            <p class="page-ref">Source: Pages 17-18</p>
+        </div>
+
+        <!-- Slide 6: Judicial Response -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="slide-number">The Courts</div>
+                <h1>Judicial Reactions</h1>
+                <h2>Temporary Restraining Orders</h2>
+            </div>
+            <p>Multiple lawsuits were filed challenging DOGE access. Courts issued temporary relief, but with limitations.</p>
+            <div class="actor-card">
+                <div class="actor-name">Judge Paul Engelmayer (SDNY)</div>
+                <p>Issued TRO on February 8, 2025, ordering the temporary restraining order prohibiting further BFS system access. Modified on February 11.</p>
+            </div>
+            <div class="actor-card">
+                <div class="actor-name">Judge Jeannette Vargas</div>
+                <p>Issued broader injunction on DOGE access, but Trump administration officials continue to contest restrictions.</p>
+            </div>
+            <div class="warning-box">
+                <h3>The Limitation of Judicial Remedies</h3>
+                <p>Courts can issue orders, but enforcing them against a defiant executive is difficult. The administration has repeatedly tested the limits of judicial authority.</p>
+            </div>
+            <p class="page-ref">Source: Pages 19-21</p>
+        </div>
+
+        <!-- Slide 7: The Lesko Kramer Situation -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="slide-number">Case Study</div>
+                <h1>The Lesko Kramer Episode</h1>
+                <h2>DOGE Inside the Treasury</h2>
+            </div>
+            <p>Tom Lesko Kramer became a symbol of the DOGE infiltration of Treasury.</p>
+            <div class="highlight-box">
+                <h3>Who is Lesko Kramer?</h3>
+                <p>A DOGE affiliate installed at the Treasury Department. The court noted that while he claimed to be "not an employee of USDS/DOGE," he clearly coordinated with DOGE leadership and was implementing their agenda from inside Treasury.</p>
+            </div>
+            <div class="warning-box">
+                <h3>The "Special Government Employee" Loophole</h3>
+                <p>By using designations like "special government employee" or "volunteer," the administration attempted to place loyalists in sensitive positions without normal vetting or accountability.</p>
+            </div>
+            <p class="page-ref">Source: Page 20</p>
+        </div>
+
+        <!-- Slide 8: Undoing the Fiscal Rubicon -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="slide-number">The Stakes</div>
+                <h1>Crossing the Fiscal Rubicon</h1>
+                <h2>A Point of No Return?</h2>
+            </div>
+            <div class="quote">
+                "Watch closely as Grandpa topples an empire by changing a one to a zero."
+                <div class="quote-author">— Rick Sanchez (cited in the paper)</div>
+            </div>
+            <p>The paper argues that the DOGE incursion represents a constitutional "Rubicon"—a point that, once crossed, fundamentally changes the relationship between branches.</p>
+            <div class="key-point">
+                <h3>Why This Matters Beyond Trump</h3>
+                <ul>
+                    <li>Precedent is set for future presidents</li>
+                    <li>Congressional spending power is permanently weakened</li>
+                    <li>Executive "operational control" becomes normalized</li>
+                    <li>Constitutional separation of fiscal powers erodes</li>
+                </ul>
+            </div>
+            <p class="page-ref">Source: Pages 22-25</p>
+        </div>
+
+        <!-- Slide 9: Summary -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="slide-number">Summary</div>
+                <h1>Key Takeaways</h1>
+                <h2>Part 2: Hacking The Public Purse</h2>
+            </div>
+            <div class="highlight-box">
+                <h3>The Attack</h3>
+                <p>DOGE, an unauthorized initiative, gained admin access to Treasury payment systems processing trillions in federal spending.</p>
+            </div>
+            <div class="warning-box">
+                <h3>The Method</h3>
+                <p>Rather than formally impounding funds (which is illegal), the executive gained direct control over the payment infrastructure itself.</p>
+            </div>
+            <div class="key-point">
+                <h3>The Implication</h3>
+                <p>Courts provided temporary relief, but judicial remedies alone cannot fix a structural problem—the separation of legal authority from operational control.</p>
+            </div>
+            <div class="series-nav">
+                <a href="01_introduction_crisis.html">← Part 1: Introduction</a>
+                <strong>|</strong>
+                <a href="03_limits_judicial_defense.html">Part 3: Limits of Judicial Defense →</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="navigation">
+        <button class="nav-btn" id="prevBtn" onclick="changeSlide(-1)">← Previous</button>
+        <span id="slideCounter">1 / 9</span>
+        <button class="nav-btn" id="nextBtn" onclick="changeSlide(1)">Next →</button>
+    </div>
+
+    <div class="progress" id="progressDots"></div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+
+        const progressContainer = document.getElementById('progressDots');
+        for (let i = 0; i < totalSlides; i++) {
+            const dot = document.createElement('div');
+            dot.className = 'progress-dot' + (i === 0 ? ' active' : '');
+            dot.onclick = () => goToSlide(i);
+            progressContainer.appendChild(dot);
+        }
+
+        function showSlide(n) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            document.querySelectorAll('.progress-dot').forEach(dot => dot.classList.remove('active'));
+            currentSlide = (n + totalSlides) % totalSlides;
+            slides[currentSlide].classList.add('active');
+            document.querySelectorAll('.progress-dot')[currentSlide].classList.add('active');
+            document.getElementById('slideCounter').textContent = `${currentSlide + 1} / ${totalSlides}`;
+            document.getElementById('prevBtn').disabled = currentSlide === 0;
+            document.getElementById('nextBtn').disabled = currentSlide === totalSlides - 1;
+        }
+
+        function changeSlide(direction) { showSlide(currentSlide + direction); }
+        function goToSlide(n) { showSlide(n); }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') changeSlide(1);
+            if (e.key === 'ArrowLeft') changeSlide(-1);
+        });
+
+        showSlide(0);
+    </script>
+</body>
+</html>
