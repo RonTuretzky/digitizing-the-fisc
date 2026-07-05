@@ -132,28 +132,23 @@
         <div class="slide active title-slide">
             <div class="slide-number">Part 6 of 7</div>
             <h1>NDFR TECHNICAL ARCHITECTURE</h1>
-            <h2>The Six Core Components of the Digital Fiscal System</h2>
+            <h2>The Three Core Systems of the Digital Fiscal State</h2>
             <p>Pages 67-76</p>
             <div class="three-column" style="margin-top: 40px;">
                 <div class="component-card" style="text-align: center;">
-                    <div class="component-name">Fiscal Record</div>
+                    <div class="component-name">1. Congressional Fiscal Record</div>
+                    <p style="font-size:0.85em;">Public Credit lines &middot; Budget Keys</p>
                 </div>
                 <div class="component-card" style="text-align: center;">
-                    <div class="component-name">Treasury ATM</div>
+                    <div class="component-name">2. Congress's Treasury ATM</div>
+                    <p style="font-size:0.85em;">Public Credit Cards &middot; eCoinage &middot; value regulation</p>
                 </div>
                 <div class="component-card" style="text-align: center;">
-                    <div class="component-name">Public Credit Cards</div>
-                </div>
-                <div class="component-card" style="text-align: center;">
-                    <div class="component-name">eCoins</div>
-                </div>
-                <div class="component-card" style="text-align: center;">
-                    <div class="component-name">Value Regulation</div>
-                </div>
-                <div class="component-card" style="text-align: center;">
-                    <div class="component-name">Federal Ledger</div>
+                    <div class="component-name">3. Federated Federal Ledger</div>
+                    <p style="font-size:0.85em;">Public Statement and Account</p>
                 </div>
             </div>
+            <p style="margin-top:20px;font-size:0.9em;">The paper: the NDFR "is designed around <strong>three main systems</strong>, each with multiple subcomponents" (p. 67). Cards, eCoins, and value regulation are subcomponents of the Treasury ATM system.</p>
         </div>
 
         <!-- Slide 2: The Five Core Flows -->
@@ -183,7 +178,7 @@
         <!-- Slide 3: Congressional Fiscal Record -->
         <div class="slide">
             <div class="slide-header">
-                <div class="slide-number">Component 1</div>
+                <div class="slide-number">System 1</div>
                 <h1>Congressional Fiscal Record</h1>
                 <h2>The Master Database of Appropriations</h2>
             </div>
@@ -207,7 +202,7 @@
                     <ul>
                         <li>Maintained separately by both Houses</li>
                         <li>Signed via "Budget Keys" (digital signatures)</li>
-                        <li>Immutable once encoded</li>
+                        <li>Version-controlled with a full edit history &mdash; changed only by new Budget Key votes (not "immutable": Congress can and does re-edit)</li>
                         <li>Smart contracts enforce conditions</li>
                     </ul>
                 </div>
@@ -218,7 +213,7 @@
         <!-- Slide 4: Congressional Treasury ATM -->
         <div class="slide">
             <div class="slide-header">
-                <div class="slide-number">Component 2</div>
+                <div class="slide-number">System 2</div>
                 <h1>Congressional Treasury ATM</h1>
                 <h2>The Disbursement Engine</h2>
             </div>
@@ -229,7 +224,7 @@
             <div class="highlight-box">
                 <h3>How It Works</h3>
                 <ul>
-                    <li>Central ledger connected to agency-level "sPurse" devices</li>
+                    <li>Central ledger connected to agency-level "ePurse" devices (offline-capable hardware wallets)</li>
                     <li>Validates Public Credit Card credentials</li>
                     <li>Checks appropriation status and conditions</li>
                     <li>Mints or transfers eCoins upon approval</li>
@@ -246,7 +241,7 @@
         <!-- Slide 5: Public Credit Cards -->
         <div class="slide">
             <div class="slide-header">
-                <div class="slide-number">Component 3</div>
+                <div class="slide-number">System 2 &middot; Subcomponent</div>
                 <h1>Public Credit Cards</h1>
                 <h2>Agency Spending Credentials ("Purse Keys")</h2>
             </div>
@@ -282,13 +277,13 @@
         <!-- Slide 6: eCoins -->
         <div class="slide">
             <div class="slide-header">
-                <div class="slide-number">Component 4</div>
-                <h1>eCoins (eCoinuge)</h1>
+                <div class="slide-number">System 2 &middot; Subcomponent</div>
+                <h1>eCoins (eCoinage)</h1>
                 <h2>The Digital Dollar for Government Operations</h2>
             </div>
             <div class="component-card">
                 <div class="component-page">Pages 73-75</div>
-                <p>Digital tokens representing U.S. dollars, created by the Treasury ATM and used for all government payments.</p>
+                <p>Digital dollars themselves &mdash; bearer instruments and general legal tender obligations of the United States, equivalent to physical coins &mdash; created <em>de novo</em> by the Treasury ATM at draw time and deleted upon redemption.</p>
             </div>
             <div class="highlight-box">
                 <h3>eCoin Characteristics</h3>
@@ -296,12 +291,12 @@
                     <li><strong>Bearer instruments:</strong> Legal tender obligations of the U.S.</li>
                     <li><strong>Compliance-enabled:</strong> Smart contracts can enforce spending rules</li>
                     <li><strong>Traceable:</strong> All transactions recorded on Federal Ledger</li>
-                    <li><strong>Not speculative:</strong> Not traded on exchanges; value pegged to dollar</li>
+                    <li><strong>Not a pegged token:</strong> eCoins <em>are</em> dollars, not a token tracking the dollar &mdash; created when drawn, destroyed when redeemed through taxes and other public dues</li>
                 </ul>
             </div>
             <div class="warning-box">
                 <h3>Key Distinction</h3>
-                <p>eCoins are <strong>fiscal instruments</strong> (for government spending), not <strong>monetary instruments</strong> (like a retail CBDC). They don't replace cash or Fed policy.</p>
+                <p>General-circulation ("gold") eCoins finance public spending and convert at par into other digital public money and retail bank money. Monetary policy stays with the Fed, which issues its own special-purpose, interest-paying ("silver") eCoin securities and regulates convertibility between the two tiers (p. 75) &mdash; without any control over the core fiscal eCoin infrastructure.</p>
             </div>
             <p class="page-ref">Source: Pages 73-75</p>
         </div>
@@ -309,7 +304,7 @@
         <!-- Slide 7: Federated Federal Ledger -->
         <div class="slide">
             <div class="slide-header">
-                <div class="slide-number">Component 6</div>
+                <div class="slide-number">System 3</div>
                 <h1>Federated Federal Ledger</h1>
                 <h2>The Transparency & Audit Layer</h2>
             </div>
@@ -322,18 +317,18 @@
                     <h3>Architecture</h3>
                     <ul>
                         <li>Federated network of trusted nodes</li>
-                        <li>Agency self-hosted nodes sync with Congressional masters</li>
+                        <li>Agency self-hosted nodes partially sync with Congress's super-node</li>
                         <li>Hardware-secured, peer-to-peer</li>
                         <li>Offline-capable with sync on reconnection</li>
                     </ul>
                 </div>
                 <div class="key-point">
-                    <h3>Access Levels</h3>
+                    <h3>Data Separation (the paper's actual design)</h3>
                     <ul>
-                        <li><strong>GAO:</strong> Full read access to everything</li>
-                        <li><strong>Congress:</strong> Real-time oversight dashboards</li>
-                        <li><strong>IGs:</strong> Agency-specific access</li>
-                        <li><strong>Public:</strong> Aggregated dashboards, API access</li>
+                        <li>Agency-level <strong>budget data</strong> is kept separate from program-level <strong>end-recipient payment data</strong> (privacy by architecture)</li>
+                        <li>Congress's super-node &mdash; the <strong>Public Statement and Account</strong> &mdash; holds only aggregates: eCoins withdrawn, redeemed, and outstanding</li>
+                        <li>Node syncing happens automatically at the server level</li>
+                        <li>The Ledger is a data-management layer: it plays <strong>no operational role</strong> in settling transactions</li>
                     </ul>
                 </div>
             </div>
@@ -358,7 +353,7 @@
                 <p>↓</p>
                 <p style="margin: 20px 0;"><strong>Agency</strong> pays recipient with <strong>eCoins</strong></p>
                 <p>↓</p>
-                <p><strong>GAO</strong>, <strong>Congress</strong>, <strong>Public</strong> see transaction on <strong>Ledger</strong></p>
+                <p>Agency node records the spend; aggregates sync to Congress's <strong>Public Statement and Account</strong></p>
             </div>
             <div class="key-point">
                 <p><strong>No executive chokepoint exists.</strong> OMB cannot delay. Treasury cannot block. The system executes Congressional intent automatically.</p>
@@ -374,8 +369,8 @@
                 <h2>Part 6: NDFR Technical Architecture</h2>
             </div>
             <div class="highlight-box">
-                <h3>Six Core Components</h3>
-                <p>Congressional Fiscal Record (pp. 68-70), Treasury ATM (pp. 71, 74-75), Public Credit Cards (pp. 72-73), eCoins (pp. 73-75), Value Regulation (p. 75), and Federated Ledger (p. 76).</p>
+                <h3>Three Core Systems</h3>
+                <p>The Congressional Fiscal Record (pp. 68-70); Congress's Treasury ATM (pp. 71-75) with its subcomponents &mdash; Public Credit Cards, eCoinage, and value regulation; and the Federated Federal Ledger (p. 76).</p>
             </div>
             <div class="key-point">
                 <h3>Five Core Flows</h3>
